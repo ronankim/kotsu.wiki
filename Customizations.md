@@ -27,7 +27,7 @@ public class ExampleExtractor implements Extractor {
 }
 ```
 
-Please remember to add `@Component` and put this to somewhere component-scaning can reach.
+Please remember to add `@Component` and put this to anywhere component-scaning can reach in your project.
 
 ### Validator Customization
 
@@ -55,7 +55,7 @@ public class IntegerValidator implements Validator {
 }
 ```
 
-Please remember to add `@Component` and put this to somewhere component-scanning can reach.
+Please remember to add `@Component` and put this to anywhere component-scaning can reach in your project.
 
 ### Assembler Customization
 
@@ -78,6 +78,6 @@ public class IntegerAssembler implements Assembler {
 }
 ```
 
-Please remember to add `@Component` and put this to somewhere component-scanning can reach.
+Please remember to add `@Component` and put this to anywhere component-scaning can reach in your project.
 
 ### Strategy Annotation Customization
