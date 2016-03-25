@@ -4,7 +4,7 @@ There are always frequently using parameters. For example, page index、page max
 
 ### Usage Example
 
-You can implement `ek.kotsu.common.StrategyMapper` and put it anywhere you want as long as this implementation can be component-scanned out. Please remember to add `import org.springframework.stereotype.Component`.
+You can implement `ek.kotsu.common.StrategyMapper` and put it anywhere you want as long as this implementation can be component-scanned out. Please remember to add `org.springframework.stereotype.Component`.
 
 ```java
 @Component
