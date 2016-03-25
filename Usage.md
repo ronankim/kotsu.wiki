@@ -20,7 +20,11 @@ public class TestController {
 
 #### Strategy Annotations (@VString、@VInteger、@VDouble ...)
 
-Strategy Annotation denotes a certain validation and assembling(type converting) strategy. These can be used as a complement for `@Absent`、`@Required` or `StrategyMapper`. For example, `@VInteger(min = 1, max = 100) Integer abcd` means Kotsu will automatically extract parameter `abcd` and validate as a `Integer` value between 1 ~ 100 and then convert it to `Integer` value and return it. Strategy Annotations does not function itself. It has to be accompanied with `@Absent` or `@Required`.
+Strategy Annotation denotes a certain validation and assembling(type converting) strategy. These can be used as a complement for `@Absent`、`@Required` or `StrategyMapper`. 
+
+For example, `@VInteger(min = 1, max = 100) Integer abcd` means Kotsu will automatically extract parameter `abcd` and validate as a `Integer` value between 1 ~ 100 and then convert it to `Integer` value and return it. 
+
+Strategy Annotations does not function itself. It has to be accompanied with `@Absent` or `@Required`.
 
 #### @Absent
 
