@@ -81,3 +81,23 @@ public class IntegerAssembler implements Assembler {
 Please remember to add `@Component` and put this to anywhere component-scaning can reach in your project.
 
 ### Strategy Annotation Customization
+
+For example, I want to add a strategy annotation for type `java.sql.Timestamp`.
+
+1. Create a strategy annotation.
+
+```java
+@Retention(RetentionPolicy.RUNTIME)
+@Target({ElementType.PARAMETER, ElementType.FIELD})
+@CustomValid(Timestamp.class) //ek.kotsu.basic.annotation.CustomValid
+public @interface VTimestamp {
+
+    // actually you don't have to name it V**
+
+    // add anything you want to validate for this type. In this example I want to add min() and max().
+    
+    String min() default "1970-01-01 00:00:00.000";
+
+    String max() default "3000-01-01 00:00:00.000";
+}
+```
