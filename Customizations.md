@@ -31,7 +31,9 @@ Please remember to add `@Component` and put this to anywhere component-scaning c
 
 ### Validator Customization
 
-Implement `ek.kotsu.validator.Validator`. Example:
+Implement `ek.kotsu.validator.Validator`. 
+
+> Example:
 
 ```java
 @Component
@@ -59,7 +61,9 @@ Please remember to add `@Component` and put this to anywhere component-scaning c
 
 ### Assembler Customization
 
-Implement `ek.kotsu.assembler.Assembler`. Example:
+Implement `ek.kotsu.assembler.Assembler`. 
+
+> Example:
 
 ```java
 @Component
