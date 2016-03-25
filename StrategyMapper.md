@@ -1,6 +1,6 @@
 ### When to use
 
-There are always frequently using parameters. For example, page index、page max、user name、search type、phone... Their Annotation Strategy is always the same. 
+There are always frequently using parameters. For example, page index、page max、user name、search type、phone... Their Annotation Strategy is always the same. We may want to simplify the expression of such a specific frequently-using strategy, by a simple strategy string, like `@Required("PAGE_IDX")`. In this way, you may only specify the strategy once and you should never remember the exact strategy and use this strategy string anywhere.
 
 ### Usage Example
 
@@ -16,7 +16,7 @@ public class ValidMapper implements StrategyMapper {
     @VInteger(min = 1, max = 10)
     public String PAGE_MAX;
 
-    @VInteger(min = 1)
+    @VInteger(min = 0)
     public String PAGE_IDX;
 
     /*
@@ -29,4 +29,13 @@ public class ValidMapper implements StrategyMapper {
     public String USER_TYPE;
 
 }
+```
+
+Now, `@Required("PAGE_IDX") Integer pageIdx` is equivalent to `@Required @VInteger(min = 0) Integer pageIdx`. 
+
+```java
+    @RequestMapping(value = "",method = RequestMethod.POST, produces = {MediaType.APPLICATION_JSON_VALUE})
+    public void api(@Required @VInteger(min = 1) Integer pageIdx) {
+        // you can replace this, simply put @Required("PAGE_IDX")
+    }
 ```
