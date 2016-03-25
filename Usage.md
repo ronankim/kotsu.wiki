@@ -32,6 +32,7 @@ Strategy Annotation denotes a certain validation and assembling(type converting)
 > `@Absent("PAGE_IDX") Optional<Integer> pageIdx`
 
 `"PAGE_IDX"` denotes a certain strategy which you can pre-define in `StrategyMapper`. For example if `"PAGE_IDX"` defined as `@VInteger(min = 0)`, then:
+
 1. `{}`, this is legal, `pageIdx` will be `null`.
 2. `{"pageIdx": null}`, this is illegal, there will be a SyntaxException thrown by Kotsu resolver.
 3. `{"pageIdx": "1"}`, this is legal, `pageIdx.get()` will return Integer 1.
