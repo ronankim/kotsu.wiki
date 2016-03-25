@@ -115,3 +115,30 @@ Please refer to the example above.
 > Create a assembler.
 
 Please refer to the example above.
+
+> User it.
+
+Finally you can use this customized `@VTimestamp` in handler methods.
+
+```java
+    @RequestMapping(value = "",method = RequestMethod.POST, produces = {MediaType.APPLICATION_JSON_VALUE})
+    public void api(@Absent @VTimestamp(min = "2015-12-20 00:00:00")) Optional<Timestamp> time1,
+                    @Required @VTimestamp Timestamp time2) {
+
+    }
+```
+
+Or in [`StrategyMapper`](https://github.com/ronankim/kotsu/wiki/StrategyMapper).
+
+```java
+@Component
+public class Mapper implements StrategyMapper {
+
+    /*
+     * GENERAL
+     */
+    @VTimestamp
+    public Timestamp TIMESTAMP;
+
+}
+```
