@@ -1,6 +1,6 @@
 ### Catch Exceptions
 
-`SyntaxException` and other Runtime Exceptions are thrown by Kotsu resolvers. I recommend you to catch these exceptions by customizing `org.springframework.web.servlet.HandlerExceptionResolver`.
+`SyntaxException` and other Runtime Exceptions are thrown by Kotsu resolvers. I recommend you to catch these exceptions by customizing `org.springframework.web.servlet.HandlerExceptionResolver`. You can put it anywhere in your project.
 
 Code:
 
