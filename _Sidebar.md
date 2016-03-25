@@ -7,3 +7,5 @@
 [**Exceptions**](https://github.com/ronankim/kotsu/wiki/Exceptions)
 
 [**StrategyMapper**](https://github.com/ronankim/kotsu/wiki/StrategyMapper)
+
+[**Customizations**](https://github.com/ronankim/kotsu/wiki/Customizations)
