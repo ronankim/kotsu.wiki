@@ -1,9 +1,9 @@
-[Home](https://github.com/ronankim/kotsu/wiki)
+[**Home**](https://github.com/ronankim/kotsu/wiki)
 
-[Installation](https://github.com/ronankim/kotsu/wiki/Installation)
+[**Installation**](https://github.com/ronankim/kotsu/wiki/Installation)
 
-[Usage](https://github.com/ronankim/kotsu/wiki/Usage)
+[**Usage**](https://github.com/ronankim/kotsu/wiki/Usage)
 
-[Exceptions](https://github.com/ronankim/kotsu/wiki/Exceptions)
+[**Exceptions**](https://github.com/ronankim/kotsu/wiki/Exceptions)
 
-[StrategyMapper](https://github.com/ronankim/kotsu/wiki/StrategyMapper)
+[**StrategyMapper**](https://github.com/ronankim/kotsu/wiki/StrategyMapper)
