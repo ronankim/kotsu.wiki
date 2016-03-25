@@ -25,6 +25,6 @@ public class TestController {
 1. `String value()` - Validation and assemble strategy, default `""` as none, we will come to this later.
 2. `boolean nullable()` - Whether null value input is legal, default is `false`;
 
-> Example Explanation
+> `@Absent("PAGE_IDX") Optional<Integer> pageIdx`
 
-`@Absent("PAGE_IDX") Optional<Integer> pageIdx`.
+If strategy `"PAGE_IDX"` denotes `@VInteger(min = 0, max = 100)`
