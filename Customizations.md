@@ -59,4 +59,25 @@ Please remember to add `@Component` and put this to somewhere component-scanning
 
 ### Assembler Customization
 
+Implement `ek.kotsu.assembler.Assembler`. Example:
+
+```java
+@Component
+public class IntegerAssembler implements Assembler {
+
+    @Override
+    public boolean support(Class targetObjectType) {
+        return targetObjectType.equals(Integer.class);
+    }
+
+    @Override
+    public Object assemble(String input, Class targetObjectType) {
+        return Integer.valueOf(input);
+    }
+
+}
+```
+
+Please remember to add `@Component` and put this to somewhere component-scanning can reach.
+
 ### Strategy Annotation Customization
