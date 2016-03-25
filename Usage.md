@@ -20,7 +20,7 @@ public class TestController {
 
 #### Strategy Annotations (@VString、@VInteger、@VDouble ...)
 
-Strategy Annotation denotes a certain validation and assembling(type converting) strategy. These can be used as a complement for `@Absent`、`@Required` or `StrategyMapper`. 
+Strategy Annotation denotes a certain validation and assembling(type converting) strategy. These can be used as a complement for `@Absent`、`@Required` or [`StrategyMapper`](https://github.com/ronankim/kotsu/wiki/StrategyMapper). 
 
 For example, `@VInteger(min = 1, max = 100) Integer abcd` means Kotsu will automatically extract parameter `abcd` and validate as a `Integer` value between 1 ~ 100 and then convert it to `Integer` value and return it. 
 
@@ -35,7 +35,7 @@ Strategy Annotations does not function itself. It has to be accompanied with `@A
 
 > `@Absent("PAGE_IDX") Optional<Integer> pageIdx`
 
-`"PAGE_IDX"` denotes a certain strategy which you can pre-define in `StrategyMapper`. For example if `"PAGE_IDX"` defined as `@VInteger(min = 0)`, then:
+`"PAGE_IDX"` denotes a certain strategy which you can pre-define in [`StrategyMapper`](https://github.com/ronankim/kotsu/wiki/StrategyMapper). For example if `"PAGE_IDX"` defined as `@VInteger(min = 0)`, then:
 
 1. `{}`, this is legal, `pageIdx` itself will be `null`.
 2. `{"pageIdx": null}` is illegal, there will be a SyntaxException thrown by Kotsu resolver.
