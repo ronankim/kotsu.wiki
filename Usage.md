@@ -1,4 +1,4 @@
-### Basic Usages
+### Usage Example
 
 ```java
 @RestController
@@ -20,7 +20,11 @@ public class TestController {
 
 #### @Absent
 
-`@Absent` has two variables: 
+`@Absent` means this input parameter may be absent (There is a significant difference between 'may be null or may be absent'). The return type of a `@Absent` annotated variable type must be `Optional<T>`. `@Absent` has two variables: 
 
 1. `String value()` - Validation and assemble strategy, default `""` as none, we will come to this later.
 2. `boolean nullable()` - Whether null value input is legal, default is `false`;
+
+> Example Explanation
+
+`@Absent("PAGE_IDX") Optional<Integer> pageIdx`.
