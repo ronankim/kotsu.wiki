@@ -9,6 +9,8 @@ Extending of above components are not required to change the source code. You ca
 
 ### Extractor Customization
 
+Implement `ek.kotsu.extractor.Extractor`.
+
 ```java
 @Component
 public class ExampleExtractor implements Extractor {
@@ -28,6 +30,32 @@ public class ExampleExtractor implements Extractor {
 Please remember to add `@Component` and put this to somewhere component-scaning can reach.
 
 ### Validator Customization
+
+Implement `ek.kotsu.validator.Validator`. Example:
+
+```java
+@Component
+public class IntegerValidator implements Validator {
+
+    @Override
+    public boolean support(Annotation strategyAnnotation) {
+        return strategyAnnotation.annotationType().equals(VInteger.class);
+    }
+
+    @Override
+    public ValidResult validate(String input, String parameterName, Annotation strategyAnnotation) {
+        VInteger vInteger = (VInteger) strategyAnnotation;
+        int min = vInteger.min();
+        int max = vInteger.max();
+        if (min > Integer.parseInt(input) || max < Integer.parseInt(input)) {
+            return new ValidResult(false, parameterName + " is not between " + min + " to " + max);
+        }
+        return new ValidResult(true);
+    }
+}
+```
+
+Please remember to add `@Component` and put this to somewhere component-scanning can reach.
 
 ### Assembler Customization
 
