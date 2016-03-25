@@ -48,7 +48,7 @@ Strategy Annotation denotes a certain validation and assembling(type converting)
 
 > @Required(nullable = true) @VString(min = 1, max = 8, regex = "*") String userName
 
-In this case, there is no strategy indication in `@Required`, so a specific Strategy Annotation must be followed.
+In this case, there is no strategy indication in `@Required`, so a specific Strategy Annotation(`@VString(min = 1, max = 8, regex = "*")`) must be followed.
 
 1. `{}` is illegal, there will be a SyntaxException thrown by Kotsu resolver.
 2. `{"userName": null}` is legal, `userName` will be `null`.
