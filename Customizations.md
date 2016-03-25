@@ -9,6 +9,24 @@ Extending of above components are not required to change the source code. You ca
 
 ### Extractor Customization
 
+```java
+@Component
+public class ExampleExtractor implements Extractor {
+
+    @Override
+    public boolean support(String contentType) {
+        // whether this extractor supports this content type.
+    }
+
+    @Override
+    public Optional<String> extract(NativeWebRequest webRequest, String paramName) {
+        // get extract parameter from webRequest and return.
+    }
+}
+```
+
+Please remember to add `@Component` and put this to somewhere component-scaning can reach.
+
 ### Validator Customization
 
 ### Assembler Customization
