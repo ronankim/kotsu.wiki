@@ -102,6 +102,8 @@ public @interface VTimestamp {
 }
 ```
 
+Put this anywhere in your project. Doesn't not require to be component-scaning reach-able.
+
 2. Create a validator.
 
 Please refer to the example above.
