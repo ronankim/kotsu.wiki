@@ -84,7 +84,7 @@ Please remember to add `@Component` and put this to anywhere component-scaning c
 
 For example, I want to add a strategy annotation for type `java.sql.Timestamp`.
 
-1. Create a strategy annotation.
+> Create a strategy annotation.
 
 ```java
 @Retention(RetentionPolicy.RUNTIME)
@@ -104,10 +104,10 @@ public @interface VTimestamp {
 
 Put this anywhere in your project. Doesn't not require to be component-scaning reach-able.
 
-2. Create a validator.
+> Create a validator.
 
 Please refer to the example above.
 
-3. Create a assembler.
+> Create a assembler.
 
 Please refer to the example above.
