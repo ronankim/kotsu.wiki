@@ -20,7 +20,7 @@ public class TestController {
 
 #### Strategy Annotations (@VString、@VInteger、@VDouble ...)
 
-Strategy Annotation denotes a certain validation and assembling(type converting) strategy. For example, `@VInteger(min = 1, max = 100) Integer abcd` means Kotsu will automatically extract parameter `abcd` and validate as a `Integer` value between 1 ~ 100 and then convert it to `Integer` value and return it. Strategy Annotations does not function itself. It has to be accompanied with `@Absent` or `@Required`.
+Strategy Annotation denotes a certain validation and assembling(type converting) strategy. These can be used as a complement for `@Absent`、`@Required` or `StrategyMapper`. For example, `@VInteger(min = 1, max = 100) Integer abcd` means Kotsu will automatically extract parameter `abcd` and validate as a `Integer` value between 1 ~ 100 and then convert it to `Integer` value and return it. Strategy Annotations does not function itself. It has to be accompanied with `@Absent` or `@Required`.
 
 #### @Absent
 
@@ -31,4 +31,9 @@ Strategy Annotation denotes a certain validation and assembling(type converting)
 
 > `@Absent("PAGE_IDX") Optional<Integer> pageIdx`
 
-If strategy `"PAGE_IDX"` denotes `@VInteger(min = 0, max = 100)`
+`"PAGE_IDX"` denotes a certain strategy which you can pre-define in `StrategyMapper`. For example if `"PAGE_IDX"` defined as `@VInteger(min = 0)`, then:
+1. `{}`, this is legal, `pageIdx` will be `null`.
+2. `{"pageIdx": null}`, this is illegal, there will be a SyntaxException thrown by Kotsu resolver.
+3. `{"pageIdx": "1"}`, this is legal, `pageIdx.get()` will return Integer 1.
+4. `{"pageIdx": 10}`, this is legal, `pageIdx.get()` will return 10.
+5. `{"pageIdx": -3}`, this is illegal, there will be a SyntaxException thrown by Kotsu resolver.
