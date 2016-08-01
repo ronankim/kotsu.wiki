@@ -2,7 +2,7 @@
 
 1. Java 8.
 2. Spring Web MVC or Spring boot.
-3. Latest Version of Kotsu.
+3. Latest version of Kotsu.
 
 ### Configurations
 
