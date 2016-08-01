@@ -1,7 +1,8 @@
 ### Requirements
 
-1. Java 8
+1. Java 8.
 2. Spring Web MVC or Spring boot.
+3. Latest Version of Kotsu.
 
 ### Configurations
 
