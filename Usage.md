@@ -6,9 +6,9 @@
 public class TestController {
 
     @RequestMapping(value = "",method = RequestMethod.POST, produces = {MediaType.APPLICATION_JSON_VALUE})
-    public void api(@Absent("PAGE_IDX") Optional<Integer> pageIdx,
+    public void api(@Absent(Mapper.PAGE_IDX) Optional<Integer> pageIdx,
                     @Absent @VInteger(min = 0, max = 10) Optional<Integer> pageMax,
-                    @Required("MODE") Long mode,
+                    @Required(Mapper.MODE) Long mode,
                     @Required(nullable = true) @VString(min = 1, max = 8, regex = "*") String userName) {
 
     }
@@ -33,9 +33,9 @@ Strategy Annotations does not function itself. It has to be accompanied with `@A
 1. `String value()` - Validation and assemble strategy, default `""` as none.
 2. `boolean nullable()` - Whether null value input is legal, default is `false`;
 
-> `@Absent("PAGE_IDX") Optional<Integer> pageIdx`
+> `@Absent(Mapper.PAGE_IDX) Optional<Integer> pageIdx`
 
-`"PAGE_IDX"` denotes a certain strategy which you can pre-define in [`StrategyMapper`](https://github.com/ronankim/kotsu/wiki/StrategyMapper). For example if `"PAGE_IDX"` defined as `@VInteger(min = 0)`, then:
+`Mapper.PAGE_IDX` denotes a certain strategy which you can pre-define in [`StrategyMapper`](https://github.com/ronankim/kotsu/wiki/StrategyMapper)(which actually is a integer). For example if `Mapper.PAGE_IDX` pre-defined as `@VInteger(min = 0)`, then:
 
 1. `{}`, this is legal, `pageIdx` itself will be `null`.
 2. `{"pageIdx": null}` is illegal, there will be a SyntaxException thrown by Kotsu resolver.
