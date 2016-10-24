@@ -138,7 +138,7 @@ public class Mapper implements StrategyMapper {
      * GENERAL
      */
     @VTimestamp
-    public Timestamp TIMESTAMP;
+    public static final int TIMESTAMP = 1000;
 
 }
 ```
