@@ -14,28 +14,28 @@ public class Mapper implements StrategyMapper {
      * GENERAL
      */
     @VInteger(min = 1, max = 10)
-    public String PAGE_MAX;
+    public static final int PAGE_MAX = 1000;
 
     @VInteger(min = 0)
-    public String PAGE_IDX;
+    public static final int PAGE_IDX = 1001;
 
     /*
      * USER
      */
     @VString(min = 1, max = 16)
-    public String USER_NAME;
+    public static final int USER_NAME = 2000;
 
     @VString(among = {"admin", "user"})
-    public String USER_TYPE;
+    public static final int USER_TYPE = 2001;
 
 }
 ```
 
-Now, `@Required("PAGE_IDX") Integer pageIdx` is equivalent to `@Required @VInteger(min = 0) Integer pageIdx`. 
+Now, `@Required(Mapper.PAGE_IDX) Integer pageIdx` is equivalent to `@Required @VInteger(min = 0) Integer pageIdx`. 
 
 ```java
     @RequestMapping(value = "",method = RequestMethod.POST, produces = {MediaType.APPLICATION_JSON_VALUE})
     public void api(@Required @VInteger(min = 1) Integer pageIdx) {
-        // you can replace this, simply put @Required("PAGE_IDX")
+        // you can replace this, simply put @Required(Mapper.PAGE_IDX)
     }
 ```
